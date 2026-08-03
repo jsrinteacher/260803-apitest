@@ -2,6 +2,7 @@ import streamlit as st
 import requests
 import datetime
 import json
+import pandas as pd  # Ensure pandas is imported
 import matplotlib.pyplot as plt
 
 # '어제' 날짜를 한국 시간 기준으로 구하기
