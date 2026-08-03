@@ -68,5 +68,4 @@ if not daily_box_office_list:
     st.warning("📭 영화 데이터를 찾을 수 없습니다.\n\n"
                "확인 사항:\n"
                f"• 조회 날짜: {yesterday} (한국 시간 기준)\n"
-               "• 이 날짜가 KOBIS 집계 대상 범위에 포함되는지 확인하세요.")
-    
+               "• 이 날짜가 KOBIS 집계 대상 범위에 
