@@ -1,7 +1,6 @@
 import streamlit as st
 import requests
 import datetime
-import json
 import pandas as pd  # Ensure pandas is imported
 import plotly.express as px  # Import Plotly Express for plotting
 
@@ -70,15 +69,4 @@ def main():
     # 박스오피스 데이터 가져오기
     data = get_box_office_data(yesterday)
 
-    # 박스오피스 데이터 처리
-    box_office_list, error = process_box_office_data(data)
-
-    # 오류 메시지 처리
-    if error:
-        st.error(f"데이터를 가져오는 중 오류가 발생했습니다: {error}")
-    else:
-        # 데이터 표시
-        display_box_office_data(box_office_list)
-
-if __name__ == "__main__":
-    main()
+    # 박스오피스
