@@ -67,6 +67,3 @@ def main():
     yesterday = get_yesterday_date_korean()
 
     # 박스오피스 데이터 가져오기
-    data = get_box_office_data(yesterday)
-
-    # 박스오피스
