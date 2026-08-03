@@ -3,7 +3,7 @@ import requests
 import datetime
 import json
 import pandas as pd  # Ensure pandas is imported
-import matplotlib.pyplot as plt
+import plotly.express as px  # Import Plotly Express for plotting
 
 # '어제' 날짜를 한국 시간 기준으로 구하기
 def get_yesterday_date_korean():
@@ -39,13 +39,19 @@ def display_box_office_data(box_office_list):
         # 순위, 영화명, 개봉일, 관객수, 누적 관객수, 스크린 수를 표로 출력
         st.table(df[['rank', 'movieNm', 'openDt', 'audiCnt', 'audiAcc', 'scrnCnt']])
 
-        # 관객수 상위 5편을 막대 그래프로 표시
+        # 관객수 상위 5편을 막대 그래프로 표시 (Plotly 사용)
         top5 = df.nlargest(5, 'audiCnt')
-        plt.figure(figsize=(10, 5))
-        plt.barh(top5['movieNm'], top5['audiCnt'], color='skyblue')
-        plt.xlabel('관객수')
-        plt.title('관객수 상위 5편')
-        st.pyplot(plt)
+        fig = px.bar(top5, 
+                     x='audiCnt', 
+                     y='movieNm',
+                     orientation='h', 
+                     text='audiCnt',
+                     title='관객수 상위 5편',
+                     labels={'audiCnt': '관객수', 'movieNm': '영화명'},
+                     template='plotly_white')
+        fig.update_traces(texttemplate='%{text:,}명', textposition='outside')
+        fig.update_layout(yaxis={'categoryorder':'total ascending'})  # Y축 정렬
+        st.plotly_chart(fig)
 
         # 1위 영화를 지표 카드로 크게 표시
         top_movie = df.iloc[0]
